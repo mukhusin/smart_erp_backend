@@ -141,7 +141,7 @@ class PayrollTest extends TestCase
         $this->assertTrue((bool) Overtime::first()->is_paid);
 
         $this->actingAs($this->user)->getJson('/api/v1/me/notifications')->assertJsonPath('data.0.title', 'Payslip ready')
-            ->assertJsonPath('data.0.message', 'Your payslip for November 2026 is ready. Net pay: 564,250.00.');
+            ->assertJsonPath('data.0.message', 'Your payslip for November 2026 is ready.');
         $mine = $this->getJson('/api/v1/self/payslips')->assertJsonCount(1, 'data')->assertJsonPath('data.0.net', 564250)->json('data.0.id');
         $this->getJson("/api/v1/self/payslips/{$mine}")->assertOk()->assertJsonPath('data.employee.name', 'A X')->assertJsonPath('data.taxable', 963000);
         $this->getJson('/api/v1/payroll/sheets')->assertForbidden();
