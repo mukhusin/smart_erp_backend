@@ -103,6 +103,7 @@ final class WorkflowCatalog
         \Modules\Fleet\Workflow\MaintenanceRequestProcess::class,
         \Modules\Fleet\Workflow\MaintenanceInspectionProcess::class,
         \Modules\Fleet\Workflow\AccidentProcess::class,
+        \Modules\Facilities\Workflow\WorkOrderCostProcess::class,
         DepartmentBudgetProcess::class,
         BudgetApprovalProcess::class,
         BudgetTransferProcess::class,

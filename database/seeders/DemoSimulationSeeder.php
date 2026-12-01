@@ -17,6 +17,7 @@ class DemoSimulationSeeder extends Seeder
         'Payments, imprest, petty cash, receivables' => [Demo\DemoFinanceSeeder::class, 'run'],
         'Assets and fleet' => [Demo\DemoAssetsFleetSeeder::class, 'run'],
         'Appraisals, tasks, audit' => [Demo\DemoPeopleSeeder::class, 'run'],
+        'Facilities: estate and work orders' => [Demo\DemoFacilitiesSeeder::class, 'run'],
     ];
 
     public function run(): void

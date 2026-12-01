@@ -24,7 +24,7 @@ final class DefaultRoles
         self::COMPANY_ADMIN => ['admin.users.view', 'admin.users.manage', 'admin.roles.manage', 'admin.roles.assign', 'admin.handovers.manage', 'admin.module-locks.manage',
             'admin.branches.manage', 'admin.settings.manage', 'admin.workflow.manage', 'audit.engagements', 'self-service.use', 'tasks.use', 'appraisals.use'],
         'internal-auditor' => ['audit.view', 'audit.queries', 'admin.audit.view', 'hr.employees.view', 'leave.view', 'roster.view', 'attendance.view', 'allowance.view', 'overtime.view',
-            'payroll.view', 'loans.view', 'planning.view', 'budgeting.view', 'accounting.view', 'payments.view', 'receivables.view', 'procurement.view', 'inventory.view', 'assets.view', 'fleet.view',
+            'payroll.view', 'loans.view', 'planning.view', 'budgeting.view', 'accounting.view', 'payments.view', 'receivables.view', 'procurement.view', 'inventory.view', 'assets.view', 'fleet.view', 'facilities.view',
             'appraisals.view', 'tasks.view-all', 'reports.view', 'reports.generate', 'self-service.use'],
         'external-auditor' => ['audit.view', 'audit.queries', 'accounting.view', 'budgeting.view', 'payments.view', 'receivables.view', 'procurement.view', 'inventory.view', 'assets.view', 'planning.view'],
         'hr-officer' => [
@@ -38,10 +38,10 @@ final class DefaultRoles
         'director' => ['hr.employees.view', 'leave.view', 'roster.view', 'payroll.view', 'reports.view', 'reports.generate', 'reports.executive', 'self-service.use', 'tasks.use', 'appraisals.view', 'planning.view', 'accounting.view', 'budgeting.view', 'payments.view', 'receivables.view'],
         'director-general' => ['hr.employees.view', 'leave.view', 'roster.view', 'attendance.view', 'allowance.view', 'overtime.view', 'payroll.view', 'payroll.approve', 'loans.view', 'reports.view', 'reports.generate', 'reports.executive',
             'self-service.use', 'tasks.use', 'tasks.view-all', 'appraisals.view', 'planning.view', 'accounting.view', 'budgeting.view', 'payments.view', 'receivables.view', 'procurement.view', 'procurement.approve',
-            'inventory.view', 'assets.view', 'fleet.view'],
+            'inventory.view', 'assets.view', 'fleet.view', 'facilities.view'],
         'director-finance' => ['accounting.view', 'budgeting.view', 'payments.view', 'receivables.view', 'procurement.view', 'inventory.view', 'assets.view', 'planning.view', 'payroll.view',
             'reports.view', 'reports.generate', 'reports.executive', 'self-service.use', 'tasks.use', 'appraisals.use'],
-        'director-hr-admin' => ['hr.employees.view', 'leave.view', 'roster.view', 'attendance.view', 'allowance.view', 'overtime.view', 'payroll.view', 'loans.view', 'appraisals.view', 'fleet.view', 'assets.view',
+        'director-hr-admin' => ['hr.employees.view', 'leave.view', 'roster.view', 'attendance.view', 'allowance.view', 'overtime.view', 'payroll.view', 'loans.view', 'appraisals.view', 'fleet.view', 'assets.view', 'facilities.view',
             'reports.view', 'reports.generate', 'reports.executive', 'self-service.use', 'tasks.use'],
         'director-planning' => ['planning.view', 'budgeting.view', 'tasks.view-all', 'appraisals.view', 'reports.view', 'reports.generate', 'reports.executive', 'self-service.use', 'tasks.use'],
         'hod' => [
@@ -64,6 +64,8 @@ final class DefaultRoles
         'storekeeper' => ['inventory.view', 'inventory.request', 'inventory.catalogue', 'inventory.stores', 'procurement.view', 'procurement.receive', 'self-service.use', 'tasks.use', 'appraisals.use'],
         'transport-officer' => ['fleet.*', 'self-service.use', 'tasks.use', 'appraisals.use'],
         'asset-officer' => ['assets.*', 'self-service.use', 'tasks.use', 'appraisals.use'],
+        'estates-officer' => ['facilities.*', 'inventory.request', 'procurement.request', 'self-service.use', 'tasks.use', 'appraisals.use'],
+        'facility-technician' => ['facilities.work', 'inventory.request', 'self-service.use', 'tasks.use', 'appraisals.use'],
         'employee' => ['self-service.use', 'tasks.use', 'appraisals.use'],
     ];
 

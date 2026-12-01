@@ -195,6 +195,11 @@ final class PermissionCatalog
             'fleet.fuel' => 'Issue fuel from fuel stores and record fuel deliveries',
             'fleet.manage' => 'Register vehicles, generators and drivers; licences, assignments, readings, compliance and costs',
         ],
+        'facilities' => [
+            'facilities.view' => 'View the estate, all work orders and facility costs',
+            'facilities.work' => 'Work on facility work orders: start, request materials, price work, mark fixed',
+            'facilities.manage' => 'Register sites, buildings and rooms; assign, prioritise and cancel work orders',
+        ],
         'inventory' => [
             'inventory.view' => 'View the catalogue, stores and stock of all stores',
             'inventory.request' => 'Request store items for departments in own scope (staff always may for their own department)',

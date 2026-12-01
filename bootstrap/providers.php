@@ -17,5 +17,6 @@ return [
     \Modules\Audit\AuditServiceProvider::class,
     \Modules\Payments\PaymentsServiceProvider::class,
     \Modules\Fleet\FleetServiceProvider::class,
+    \Modules\Facilities\FacilitiesServiceProvider::class,
     \Modules\Workflow\WorkflowServiceProvider::class,
 ];

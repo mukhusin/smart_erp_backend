@@ -30,6 +30,7 @@ final class ProcessEffects
         'asset-disposal' => ['approved' => 'The asset leaves the register and the gain or loss is posted.'],
         'store-requisition' => ['approved' => 'The store can issue the items.'],
         'fuel-request' => ['approved' => 'The litres are reserved on the tank until issued.'],
+        'facility-work-cost' => ['approved' => 'A purchase requisition for the work goes to procurement.', 'rejected' => 'The work order goes back to the technician.'],
         'maintenance-inspection' => ['approved' => 'A purchase requisition for the parts and work goes to procurement.'],
         'transport-request' => ['approved' => 'The transport office is told to allocate a vehicle.'],
         'fleet-reading-correction' => ['approved' => 'The odometer or hours are set to the corrected value.'],

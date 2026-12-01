@@ -57,6 +57,7 @@ final class DefaultLeaveTypes
         self::receivables();
         self::procurement();
         self::fleet();
+        self::facilities();
         self::assets();
     }
 
@@ -126,6 +127,20 @@ final class DefaultLeaveTypes
             }
             $template = WorkflowTemplate::create(['process' => $process, 'company_branch_id' => null, 'is_active' => true]);
             $template->steps()->create(['step_order' => 1, 'name' => $name, 'approver_type' => $type, 'role_id' => $roleId, 'allow_send_back' => true]);
+        }
+    }
+
+    public static function facilities(): void
+    {
+        if (WorkflowTemplate::where('process', \Modules\Facilities\Workflow\WorkOrderCostProcess::KEY)->exists()) {
+            return;
+        }
+        $company = app(CompanyContext::class)->id();
+        $role = Role::where('name', 'Chief Accountant')->where('company_id', $company)->first() ?? Role::where('name', 'company-admin')->where('company_id', $company)->first();
+        $template = WorkflowTemplate::create(['process' => \Modules\Facilities\Workflow\WorkOrderCostProcess::KEY, 'company_branch_id' => null, 'is_active' => true]);
+        $template->steps()->create(['step_order' => 1, 'name' => 'Head of department', 'approver_type' => 'department_head', 'allow_send_back' => true]);
+        if ($role) {
+            $template->steps()->create(['step_order' => 2, 'name' => 'Chief accountant', 'approver_type' => 'role', 'role_id' => $role->id, 'allow_send_back' => true]);
         }
     }
 

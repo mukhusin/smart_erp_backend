@@ -286,6 +286,8 @@ class ErpModuleSeeder extends Seeder
             ],
         ];
 
+        $modules[] = ['slug' => 'facilities', 'name' => 'Facilities', 'description' => 'Sites, buildings and rooms; fault reports, work orders and the maintenance help desk.',
+            'icon' => 'bi-building-gear', 'color' => 'secondary', 'route_name' => 'facilities.dashboard', 'category' => 'Operations', 'sort_order' => 55, 'is_core' => false];
         $modules[] = ['slug' => 'audit', 'name' => 'Audit', 'description' => 'Read-only access for internal and external auditors, audit checks and audit queries.',
             'icon' => 'bi-shield-check', 'color' => 'dark', 'route_name' => 'audit.dashboard', 'category' => 'Admin', 'sort_order' => 95, 'is_core' => false];
 
