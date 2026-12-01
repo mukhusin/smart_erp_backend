@@ -82,7 +82,7 @@ class ManageLists
             foreach ($list->items->pluck('voucher')->unique('id') as $v) {
                 $this->settle($v);
                 if ($v->status === 'paid') {
-                    $v->request->requester?->notify(new Notice('Payment made', ':number :title is paid.', "/payments/requests/{$v->request->id}", 'cash-coin', params: ['number' => $v->request->number, 'title' => $v->request->title]));
+                    $v->request->requester?->notify(new Notice('Payment made', ':number :title is paid.', "/payments/requests/{$v->request->id}", 'cash-coin', params: ['number' => $v->request->number, 'title' => $v->request->title], scope: 'self'));
                 }
             }
         });

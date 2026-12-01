@@ -54,7 +54,7 @@ class ManageRecoveries
                 'status' => 'active', 'reason' => $reason, 'created_by' => $by->id]);
             $r->update(['status' => 'recovering']);
             $holder->user?->notify(new Notice('Imprest recovered from salary', ':number :amount was not retired and will be deducted from your salary over :months month(s) from :from.', "/payments/requests/{$r->id}", 'dash-circle',
-                params: ['number' => $r->number, 'amount' => number_format($amount, 2), 'months' => $months, 'from' => $start->format('F Y')]));
+                params: ['number' => $r->number, 'amount' => number_format($amount, 2), 'months' => $months, 'from' => $start->format('F Y')], scope: 'self'));
 
             return $recovery;
         });

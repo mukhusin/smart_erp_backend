@@ -19,7 +19,7 @@ class ManageQueries
         }
         $q = AuditQuery::create(['number' => Numbering::next(AuditQuery::class, 'AQ'), 'raised_by' => $by->id, 'status' => 'open']
             + collect($data)->only(['title', 'question', 'reference', 'link', 'area', 'assigned_to', 'due_date'])->all());
-        $assignee->notify(new Notice('Audit query', "{$q->number}: {$q->title}".($q->due_date ? ' (answer by '.$q->due_date->format('d M Y').')' : ''), '/audit/queries', 'shield-check'));
+        $assignee->notify(new Notice('Audit query', "{$q->number}: {$q->title}".($q->due_date ? ' (answer by '.$q->due_date->format('d M Y').')' : ''), '/audit/queries', 'shield-check', scope: 'self'));
 
         return $q;
     }
@@ -54,7 +54,7 @@ class ManageQueries
             throw ValidationException::withMessages(['query' => 'Only an answered query can be sent back.']);
         }
         $q->update(['status' => 'open', 'closing_note' => $note]);
-        $q->assignee?->notify(new Notice('Audit query sent back', "{$q->number}: {$note}", '/audit/queries', 'shield-check'));
+        $q->assignee?->notify(new Notice('Audit query sent back', "{$q->number}: {$note}", '/audit/queries', 'shield-check', scope: 'self'));
 
         return $q->refresh();
     }

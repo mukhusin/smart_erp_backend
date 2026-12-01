@@ -22,6 +22,7 @@ Route::prefix('admin/workflows')->middleware(['auth:sanctum', 'module:admin', 'c
 Route::prefix('workflow')->middleware('auth:sanctum')->name('workflow.')->group(function () {
     Route::get('inbox', [ApprovalController::class, 'inbox'])->name('inbox');
     Route::get('inbox/count', [ApprovalController::class, 'count'])->name('inbox.count');
+    Route::get('summary', [ApprovalController::class, 'summary'])->name('summary');
     Route::get('my-requests', [ApprovalController::class, 'mine'])->name('mine');
     Route::get('requests/{instance}', [ApprovalController::class, 'show'])->name('show');
     Route::post('requests/{instance}/approve', [ApprovalController::class, 'approve'])->name('approve');

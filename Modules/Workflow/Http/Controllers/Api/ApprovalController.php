@@ -40,6 +40,19 @@ class ApprovalController extends Controller
     }
 
     /**
+     * What waits for me, grouped by module.
+     *
+     * `groups`: for my office — approval steps waiting for me and queues of my role (for example vouchers waiting for a pay list).
+     * `mine`: for me personally — my own requests and account (for example a fixed fault to confirm).
+     *
+     * @response array{data: array{total: int, groups: list<array{module: string, name: string, icon: string, color: string, items: list<array{key: string, count: int, label: string, status: string, link: string}>}>, mine_total: int, mine: list<array{module: string, name: string, icon: string, color: string, items: list<array{key: string, count: int, label: string, status: string, link: string}>}>}}
+     */
+    public function summary(\Modules\Workflow\Services\WorkSummary $summary): JsonResponse
+    {
+        return response()->json(['data' => $summary->for(request()->user())]);
+    }
+
+    /**
      * My requests.
      *
      * Requests I started, newest first.

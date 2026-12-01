@@ -53,7 +53,7 @@ class ManageTasks
                 'progress' => 0,
             ]);
             if ($employee->user_id && $employee->user_id !== $by->id) {
-                $employee->user?->notify(new Notice('New task', "{$by->display_name} gave you a task: {$task->title}".($task->due_date ? ', due '.$task->due_date->format('d M Y') : '').'.', "/tasks/{$task->id}", 'list-check'));
+                $employee->user?->notify(new Notice('New task', "{$by->display_name} gave you a task: {$task->title}".($task->due_date ? ', due '.$task->due_date->format('d M Y') : '').'.', "/tasks/{$task->id}", 'list-check', scope: 'self'));
             }
 
             return $task;
@@ -110,8 +110,8 @@ class ManageTasks
             ? ['status' => 'done', 'progress' => 100, 'completed_at' => now(), 'review_comment' => $comment]
             : ['status' => 'returned', 'review_comment' => $comment]);
         $task->employee?->user?->notify($accept
-            ? new Notice('Task accepted', "{$task->title} is accepted as done.", "/tasks/{$task->id}", 'check2-circle')
-            : new Notice('Task returned', "{$task->title} was returned: {$comment}", "/tasks/{$task->id}", 'arrow-counterclockwise'));
+            ? new Notice('Task accepted', "{$task->title} is accepted as done.", "/tasks/{$task->id}", 'check2-circle', scope: 'self')
+            : new Notice('Task returned', "{$task->title} was returned: {$comment}", "/tasks/{$task->id}", 'arrow-counterclockwise', scope: 'self'));
 
         return $task;
     }
@@ -179,7 +179,7 @@ class ManageTasks
     {
         $update->update(['status' => $withdrawn ? 'cancelled' : 'rejected', 'decision_comment' => $comment, 'decided_at' => now()]);
         if (! $withdrawn) {
-            $update->task?->employee?->user?->notify(new Notice('Progress not approved', "Your update on {$update->task->title} was not approved.".($comment ? " Reason: {$comment}" : ''), "/tasks/{$update->task_id}", 'list-check'));
+            $update->task?->employee?->user?->notify(new Notice('Progress not approved', "Your update on {$update->task->title} was not approved.".($comment ? " Reason: {$comment}" : ''), "/tasks/{$update->task_id}", 'list-check', scope: 'self'));
         }
     }
 
@@ -195,7 +195,8 @@ class ManageTasks
     {
         $comment = $task->comments()->create(['user_id' => $by->id, 'body' => $body]);
         collect([$task->employee?->user, $task->creator])->filter()->unique('id')->reject(fn ($u) => $u->id === $by->id)
-            ->each(fn ($u) => $u->notify(new Notice('Comment on task', "{$by->display_name} on {$task->title}: ".str($body)->limit(120), "/tasks/{$task->id}", 'chat-left-text')));
+            ->each(fn ($u) => $u->notify(new Notice('Comment on task', "{$by->display_name} on {$task->title}: ".str($body)->limit(120), "/tasks/{$task->id}", 'chat-left-text',
+                scope: $u->id === $task->employee?->user_id ? 'self' : 'office')));
 
         return $comment;
     }

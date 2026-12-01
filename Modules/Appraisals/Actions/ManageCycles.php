@@ -55,7 +55,7 @@ class ManageCycles
             foreach ($staff as $e) {
                 Appraisal::create(['appraisal_cycle_id' => $cycle->id, 'employee_id' => $e->id, 'department_id' => $e->department_id, 'status' => 'open']);
                 $e->user?->notify(new Notice('Appraisal opened', $cycle->self_due ? 'Your appraisal for :name is open. Send your self-assessment by :date.' : 'Your appraisal for :name is open.', '/appraisals/mine', 'star-half',
-                    params: ['name' => $cycle->name, 'date' => $cycle->self_due?->format('d M Y')]));
+                    params: ['name' => $cycle->name, 'date' => $cycle->self_due?->format('d M Y')], scope: 'self'));
             }
 
             return $staff->count();
