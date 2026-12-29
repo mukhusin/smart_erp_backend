@@ -265,3 +265,7 @@ The application timezone is now `Africa/Dar_es_Salaam` (was UTC), the same as HR
 read correctly. Override with `APP_TIMEZONE` in `.env` only if a company is elsewhere. After pulling, run
 `php artisan config:cache`. Times saved by the ERP before this change (it had no production data yet) were in UTC
 and show 3 hours early; nothing needs converting on a fresh server.
+
+## Hostinger test branch
+
+See [Hostinger test deployment](hostinger-test.md) for the two domains, session configuration and verification steps.
