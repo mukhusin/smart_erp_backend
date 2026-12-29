@@ -1,0 +1,68 @@
+name: Hostinger test
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-test
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, gd, pdo_sqlite, pdo_mysql, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - name: Check API and authentication with SQLite
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-interaction --no-progress
+          php artisan key:generate
+          php artisan test tests/Feature/ExampleTest.php Modules/Core/Tests/Feature/AuthTest.php
+      - name: Package Laravel with production dependencies
+        run: |
+          composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+          composer check-platform-reqs --no-dev
+          php -d disable_functions=proc_open artisan route:list --json > /dev/null
+          tar -czf release.tgz --exclude='*.sqlite*' --exclude='bootstrap/cache/*.php' Modules app artisan bootstrap composer.json composer.lock config database lang public resources routes vendor
+      - name: Publish to Hostinger
+        if: vars.HOSTINGER_DEPLOY == 'true'
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          SSH_USER: ${{ secrets.HOSTINGER_USER }}
+          KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+          MIGRATE: ${{ vars.HOSTINGER_MIGRATE == 'true' && 'yes' || 'no' }}
+        run: |
+          set -euo pipefail
+          : "${HOST:?}" "${PORT:?}" "${SSH_USER:?}" "${KEY:?}" "${KNOWN_HOSTS:?}"
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -f "$tmp/key" "$tmp/hosts"' EXIT
+          printf '%s\n' "$KEY" > "$tmp/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$tmp/hosts"
+          unset KEY
+          opts=(-i "$tmp/key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$tmp/hosts" -o "Port=$PORT")
+          id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          target="$SSH_USER@$HOST"
+          scp "${opts[@]}" release.tgz "$target:erp-backend-$id.tgz"
+          ssh "${opts[@]}" "$target" "bash -s -- $id $MIGRATE" < .github/activate.sh
+      - name: Verify public response
+        if: vars.HOSTINGER_DEPLOY == 'true'
+        run: |
+          curl -fsS --retry 3 --max-time 30 https://erp-api.emrec.co.tz/ -o response.txt
+          jq -e '.api == "https://erp-api.emrec.co.tz/api/v1"' response.txt
