@@ -1,5 +1,7 @@
 # Smart ERP — System Development Progress
 
+> Historical development notes. Follow the [current delivery plan and work log](ERP-ROADMAP.md) for the Laravel API and Angular frontend.
+
 **Project:** Smart ERP  
 **Source Reference:** `/home/mukhusin-siraji/Dev/outside/hrms` (live HRMS — read-only reference, never modify)  
 **ERP Path:** `/home/mukhusin-siraji/Dev/outside/smart_erp_backend`  
